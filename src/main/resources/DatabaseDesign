@@ -1,0 +1,52 @@
+create database library;
+use library;
+drop database library;
+create table username_and_pass(
+id int primary key auto_increment,
+username varchar(50),
+password varchar(100),
+role varchar(50)
+);
+create table admin_table(
+id int primary key auto_increment,
+name varchar(50),
+address varchar(50),
+admin_id int,
+constraint fk_key_admin_id foreign key(admin_id) references username_and_pass(id)
+);
+create table member_table(
+id int primary key auto_increment,
+name varchar(50),
+address varchar(50),
+member_id int,
+constraint fk_key_student_id foreign key(member_id) references username_and_pass(id)
+);
+create table book_list(
+id int primary key auto_increment,
+title varchar(50),
+author varchar(50),
+status varchar(50)
+);
+
+create table transaction_history(
+id int primary key auto_increment,
+member_id int,
+book_id int,
+issue_date date,
+return_date date,
+renew_date date,
+is_active boolean,
+constraint fk_key_member foreign key(member_id) references member_table(id),
+constraint fk_key_book foreign key(book_id) references book_list(id)
+);
+
+select*from transaction_history;
+select*from book_list;
+select *from admin_table;
+select* from username_and_pass;
+select*from member_table;
+drop table admin_table;
+drop table member_table;
+drop table username_and_pass;
+drop table transaction_history;
+drop table book_list;
